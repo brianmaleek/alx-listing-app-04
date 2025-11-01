@@ -1,67 +1,61 @@
-# Milestone 4: Booking Detail Page Implementation
+# Milestone 5: API Integration for All Pages
 
 ## Overview
 
-In this milestone, you will create a fully functional **Booking Detail Page** for a listing application. The page will follow the provided mockup design and will allow users to **enter contact information**, **provide payment details**, **review booking information**, and **confirm the booking**. It will be styled with **Tailwind CSS** and made responsive for different screen sizes. This implementation simulates a core part of real-world travel and accommodation platforms like **Airbnb** and **Booking.com.**
-
-By completing this milestone, you will gain practical experience in **structuring components**, handling **form input layouts**, and presenting **order summaries** while adhering to modern responsive UI/UX principles.
+In this milestone, learners will enhance their Airbnb clone project by integrating REST APIs to replace hardcoded data with dynamically fetched content. The focus is on connecting property listings, property details, bookings, and reviews to live API endpoints. Learners will implement data fetching, loading and error handling, and dynamic rendering across multiple components. This milestone transforms the project from a static prototype into a fully interactive application that communicates with backend services.
 
 ## Learning Objectives
 
-By the end of this milestone, you should be able to:
+By completing this milestone, learners will be able to:
 
-1. **Understand and implement component-based architecture** in a Next.js project.
-2. **Build responsive forms** with Tailwind CSS to collect user contact and payment details.
-3. **Integrate an order summary section** that dynamically displays booking details.
-4. **Enhance UX** with clear booking information, cancellation policies, and ground rules.
-5. **Apply proper folder structuring** for scalability and maintainability in a React/Next.js app.
+1. Implement API calls using `axios` in a Next.js application.
+2. Fetch data dynamically based on route parameters (e.g., property ID).
+3. Handle **loading** and **error** states in React components.
+4. Submit form data to an API endpoint (POST requests).
+5. Display API-fetched data dynamically in UI components.
+6. Connect multiple pages and components to different API endpoints.
 
 ## Learning Outcomes
 
-After completing this milestone, you will be able to:
+After completing this milestone, learners will be able to:
 
-- Develop a **Booking Form** component with multiple grouped inputs for contact, payment, and billing details.
-- Create an **Order Summary** component that calculates and displays booking fees, subtotal, and total cost.
-- Implement **Cancellation Policy** and **Ground Rules** sections for user guidance.
-- Build responsive layouts using **Tailwind’s grid system** and utility classes.
-- Organize project files according to **best practices in component architecture**.
+Replace hardcoded property, booking, and review data with dynamic API calls.
+Build reusable components that can handle asynchronous data.
+Manage form submission processes with real-time validation and success/error feedback.
+Ensure the UI updates correctly when data is loading, successfully fetched, or fails to load.
+Use dynamic routing in Next.js to fetch and render data based on route parameters.
 
 ## Key Concepts
 
-1. **Component-Based Architecture** – Splitting functionality into small, reusable React components.
-2. **Responsive Web Design** – Making layouts adapt across devices using Tailwind’s utility classes.
-3. **Form Layout & Input Grouping** – Structuring forms to collect detailed information in an organized way.
-4. **Dynamic Rendering of Data** – Passing booking details as props to child components.
-5. **Pricing Calculation** – Displaying fees and totals in a clear and user-friendly format.
+- **Dynamic Data Fetching** – Loading real data from APIs instead of static files.
+- **REST API Integration** – Using GET and POST requests to interact with backend services.
+- **Dynamic Routing in Next.js** – Fetching content based on `router.query` parameters.
+- **Loading & Error Handling** – Providing user feedback while fetching data or handling failures.
+- **Reusable Components** – Designing components that adapt to dynamic data.
+- **Form Submission to API** – Sending user input securely to backend endpoints.
 
 ## Tools & Libraries
 
-- **Next.js** – For building the booking page and structuring the application.
-- **React** – For component-based UI creation.
-- **Tailwind CSS** – For styling, responsive design, and layout control.
+- **Next.js** – For server-side rendering and dynamic routing.
+- **React Hooks** (`useState`, `useEffect`) – For managing component state and lifecycle events.
+- **Axios** – For making HTTP requests to the API.
 - **TypeScript** – For type safety and better development experience.
+- **Tailwind CSS** – For styling the components.
 
 ## Real-World Use Case
 
-The functionality implemented in this milestone directly mirrors **real-world booking platforms** like Airbnb, Expedia, and Booking.com. In a live production environment, the booking detail page would:
-
-- **Validate user input** before payment processing.
-- **Integrate with payment gateways** for secure transactions.
-- **Display accurate booking summaries** fetched from backend APIs.
-- **Show policies and rules** to ensure compliance between guests and hosts.
-
-For example, when a customer books a beach villa on Airbnb, they must review the property details, confirm stay dates, enter payment information, and agree to terms—all in one streamlined interface. This milestone builds the front-end foundation for such a process.
+This milestone simulates how modern booking platforms like **Airbnb**, **Booking.com**, or **Expedia** fetch and update their data in real time. Instead of loading static content, these applications request live data from servers for each property, booking, or review. The skills learned here are directly applicable to building production-grade applications that rely on APIs to serve up-to-date information, process reservations, and collect user-generated feedback.
 
 ## 📝 Project Assessment (Hybrid)
 
 Your project will be evaluated primarily through **manual reviews**. To ensure you receive your full score, please:
 
-- ✅ Complete your project on time
-- 📄 Submit all required files
-- 🔗 Generate your review link
-- 👥 Have your peers review your work
+✅ Complete your project on time
+📄 Submit all required files
+🔗 Generate your review link
+👥 Have your peers review your work
 
-An auto-check will also be in place to verify the presence of core files needed for manual review.
+An **auto-check** will also be in place to verify the presence of core files needed for manual review.
 
 ## ⏰ Important Note
 
@@ -69,222 +63,284 @@ If the deadline passes, you won’t be able to generate your review link—so be
 
 ## Tasks
 
-### 0. Develop Responsive Booking Detail Page with User Input and Payment Processing
+### 0. API Integration for the Property Listing Page
+
+**mandatory**
+
+**Objective**
+In this milestone, you will modify the pages and components created in Milestone 1, 2, 3, and 4 to integrate with APIs for dynamic data fetching. The goal is to replace hardcoded property, booking, and review data with data fetched from a REST API. You will also handle loading states, errors, and display the data dynamically across all pages. The API integration will make the listing, property detail, booking, and review sections dynamic.
+
+#### Instructions:
+
+1. **Duplicate the Repository**
+
+   - Duplicate the repository alx-listing-app-03
+   - Rename it to alx-listing-app-04
+
+2. **API Setup**
+
+    Assume that the API provides the following endpoints:
+
+   - `GET /properties` — Fetches the list of properties for the listing page
+   - `GET /properties/:id` — Fetches the details of a single property based on its ID
+   - `POST /bookings` — Submits booking details to the server
+   - `GET /properties/:id/reviews` — Fetches the reviews of a property
+
+    Install axios for API requests:
+
+    ```bash
+    npm install axios
+    ```
+
+3. Modify the Property Listing Page
+
+    In `pages/index.tsx`:
+
+    - Fetch the property listing data from the API using axios
+    - Display it dynamically
+    - Use useEffect to make the API call when the component mounts
+    - Store the data in the component’s state
+    - Handle loading states while the data is being fetched
+
+    ```typescript
+    import axios from "axios";
+    import { useEffect, useState } from "react";
+    import PropertyCard from "@/components/property/PropertyCard"; // Assume this component exists
+
+    export default function Home() {
+    const [properties, setProperties] = useState([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const fetchProperties = async () => {
+        try {
+            const response = await axios.get("/api/properties");
+            setProperties(response.data);
+        } catch (error) {
+            console.error("Error fetching properties:", error);
+        } finally {
+            setLoading(false);
+        }
+        };
+
+        fetchProperties();
+    }, []);
+
+    if (loading) {
+        return <p>Loading...</p>;
+    }
+
+    return (
+        <div className="grid grid-cols-3 gap-4">
+        {properties.map((property) => (
+            <PropertyCard key={property.id} property={property} />
+        ))}
+        </div>
+    );
+    }
+    ```
+
+4. Modify the PropertyCard Component
+    Update `PropertyCard.tsx` component to:
+
+    - Accept dynamic data from the API
+    - Display the dynamic data
+
+**Repo**:
+
+- **GitHub repository**: **alx-listing-app-04**
+- **File**: [pages/index.tsx](./pages/index.tsx) (Property Listing API integration)
+
+### 1. API Integration for the Property Detail Page
 
 **mandatory**
 
 **Objective**:
 
-In this milestone, you will implement the **Booking Detail Page** based on the provided mockup. The page should allow users to enter their contact and payment details, review their booking information, and confirm the booking. This page will be responsive and styled using **Tailwind CSS**.
-
-By the end of this milestone, you will have created a functional and responsive booking page where users can input details and proceed with the booking process.
+Replace the hardcoded property details data with data fetched from the API based on the property ID.
 
 **Instructions**:
 
-**Duplicate the Repository**:
+#### Modify the Property Detail Page:
 
-- Duplicate the repository `alx-listing-app-00` and rename it to `alx-listing-app-03`.
-
-**Folder Structure**: Ensure that the following folder structure exists in your project:
-
-- `components/booking/BookingForm.tsx`
-
-- `components/booking/OrderSummary.tsx`
-
-**Create the Booking Page**:
-
-- In `pages/booking/index.tsx`, create a static page that renders the booking form and order summary components.
+- In `pages/property/[id].tsx`, use axios to fetch the details of a property from the API based on the dynamic route ID.
+- Use `useEffect` to fetch the property data when the page loads and display it dynamically.
+- Handle loading and error states.
 
 ```typescript
-import BookingForm from "@/components/booking/BookingForm";
-import OrderSummary from "@/components/booking/OrderSummary";
+import { useRouter } from "next/router";
+import axios from "axios";
+import { useState, useEffect } from "react";
+import PropertyDetail from "@/components/property/PropertyDetail";
 
-export default function BookingPage() {
-  const bookingDetails = {
-    propertyName: "Villa Arrecife Beach House",
-    price: 7500,
-    bookingFee: 65,
-    totalNights: 3,
-    startDate: "24 August 2024",
+export default function PropertyDetailPage() {
+  const router = useRouter();
+  const { id } = router.query;
+  const [property, setProperty] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProperty = async () => {
+      if (!id) return;
+      try {
+        const response = await axios.get(`/api/properties/${id}`);
+        setProperty(response.data);
+      } catch (error) {
+        console.error("Error fetching property details:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProperty();
+  }, [id]);
+
+  if (loading) {
+    return <p>Loading...</p>;
+  }
+
+  if (!property) {
+    return <p>Property not found</p>;
+  }
+
+  return <PropertyDetail property={property} />;
+}
+```
+
+**Modify the `PropertyDetail` Component:**
+
+- Ensure that the `PropertyDetail.tsx` component properly accepts the dynamic property data and renders it as before.
+
+**Repo**:
+
+- **GitHub repository**: **alx-listing-app-04**
+- **File**: [pages/property/[id].tsx](./pages/property/[id].tsx) (Property Detail API integration)
+
+### 2. API Integration for the Booking Page
+
+**mandatory**
+
+**Objective**:
+
+Submit booking details to the API instead of handling them locally.
+
+#### Instructions:
+
+Modify the Booking Page:
+
+- In `pages/booking/index.tsx`, submit the booking data to the API when the user confirms their booking.
+- Use axios to make a `POST` request to the `/bookings` endpoint.
+- Handle form validation and display appropriate success or error messages after the booking submission.
+
+```typescript
+import axios from "axios";
+import { useState } from "react";
+
+export default function BookingForm() {
+  const [formData, setFormData] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    phoneNumber: "",
+    cardNumber: "",
+    expirationDate: "",
+    cvv: "",
+    billingAddress: "",
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
+
+    try {
+      const response = await axios.post("/api/bookings", formData);
+      alert("Booking confirmed!");
+    } catch (error) {
+      setError("Failed to submit booking.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="container mx-auto p-6">
-      <div className="grid grid-cols-2 gap-6">
-        <BookingForm />
-        <OrderSummary bookingDetails={bookingDetails} />
-      </div>
-    </div>
+    <form onSubmit={handleSubmit}>
+      {/* Form fields for booking details */}
+      <button type="submit" disabled={loading}>
+        {loading ? "Processing..." : "Confirm & Pay"}
+      </button>
+      {error && <p className="text-red-500">{error}</p>}
+    </form>
   );
 }
 ```
 
-**Implement the Booking Form Component**:
+**Repo**:
 
-In `components/booking/BookingForm.tsx`, create a form that allows the user to enter the following details:
+- **GitHub repository**: **alx-listing-app-04**
+- **File**: [pages/booking/index.tsx](./pages/booking/index.tsx)
 
-- First Name
-- Last Name
-- Email
-- Phone Number
-- Payment Information (Card Number, Expiration Date, CVV)
-- Billing Address (Street Address, Apt/Suite, City, State, Zip Code, Country)
+### 3. API Integration for Reviews
 
-```typescript
-const BookingForm = () => (
-  <div className="bg-white p-6 shadow-md rounded-lg">
-    <h2 className="text-xl font-semibold">Contact Detail</h2>
-    <form>
-      {/* Contact Information */}
-      <div className="grid grid-cols-2 gap-4">
-        <div>
-          <label>First Name</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-        <div>
-          <label>Last Name</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-4 mt-4">
-        <div>
-          <label>Email</label>
-          <input type="email" className="border p-2 w-full mt-2" />
-        </div>
-        <div>
-          <label>Phone Number</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-      </div>
+**mandatory**
 
-      {/* Payment Information */}
-      <h2 className="text-xl font-semibold mt-6">Pay with</h2>
-      <div className="mt-4">
-        <label>Card Number</label>
-        <input type="text" className="border p-2 w-full mt-2" />
-      </div>
-      <div className="grid grid-cols-2 gap-4 mt-4">
-        <div>
-          <label>Expiration Date</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-        <div>
-          <label>CVV</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-      </div>
+**Objective**:
 
-      {/* Billing Address */}
-      <h2 className="text-xl font-semibold mt-6">Billing Address</h2>
-      <div className="mt-4">
-        <label>Street Address</label>
-        <input type="text" className="border p-2 w-full mt-2" />
-      </div>
-      <div className="grid grid-cols-2 gap-4 mt-4">
-        <div>
-          <label>City</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-        <div>
-          <label>State</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-      </div>
-      <div className="grid grid-cols-2 gap-4 mt-4">
-        <div>
-          <label>Zip Code</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-        <div>
-          <label>Country</label>
-          <input type="text" className="border p-2 w-full mt-2" />
-        </div>
-      </div>
+Fetch the property reviews dynamically from the API based on the property ID.
 
-      {/* Submit Button */}
-      <button className="mt-6 bg-green-500 text-white py-2 px-4 rounded-md w-full">
-        Confirm & Pay
-      </button>
-    </form>
-  </div>
-);
+#### Instructions:
 
-export default BookingForm;
-```
+Modify the Review Section:
 
-**Implement the Order Summary Component**:
-
-In `components/booking/OrderSummary.tsx`, create a component that displays:
-
-- Property name, image, review score.
-- Stay details (start date, total nights).
-- Breakdown of fees (booking fee, subtotal, grand total).
+- In the `ReviewSection.tsx` component, fetch the reviews for the property from the `/api/properties/:id/reviews` endpoint.
+- Use `useEffect` to make the API call when the component mounts, and handle loading and error states.
+- Display the fetched reviews dynamically.
 
 ```typescript
-const OrderSummary: React.FC<{ bookingDetails: any }> = ({ bookingDetails }) => (
-  <div className="bg-white p-6 shadow-md rounded-lg">
-    <h2 className="text-xl font-semibold">Review Order Details</h2>
-    <div className="flex items-center mt-4">
-      <img src="https://example.com/property.jpg" alt="Property" className="w-32 h-32 object-cover rounded-md" />
-      <div className="ml-4">
-        <h3 className="text-lg font-semibold">{bookingDetails.propertyName}</h3>
-        <p className="text-sm text-gray-500">4.76 (345 reviews)</p>
-        <p className="text-sm text-gray-500">{bookingDetails.startDate} • {bookingDetails.totalNights} Nights</p>
-      </div>
+import axios from "axios";
+import { useState, useEffect } from "react";
+
+const ReviewSection = ({ propertyId }) => {
+  const [reviews, setReviews] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchReviews = async () => {
+      try {
+        const response = await axios.get(`/api/properties/${propertyId}/reviews`);
+        setReviews(response.data);
+      } catch (error) {
+        console.error("Error fetching reviews:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchReviews();
+  }, [propertyId]);
+
+  if (loading) {
+    return <p>Loading reviews...</p>;
+  }
+
+  return (
+    <div>
+      {reviews.map((review) => (
+        <div key={review.id}>
+          <p>{review.comment}</p>
+        </div>
+      ))}
     </div>
+  );
+};
 
-    {/* Price Breakdown */}
-    <div className="mt-6">
-      <div className="flex justify-between">
-        <p>Booking Fee</p>
-        <p>${bookingDetails.bookingFee}</p>
-      </div>
-      <div className="flex justify-between mt-2">
-        <p>Subtotal</p>
-        <p>${bookingDetails.price}</p>
-      </div>
-      <div className="flex justify-between mt-2 font-semibold">
-        <p>Grand Total</p>
-        <p>${bookingDetails.bookingFee + bookingDetails.price}</p>
-      </div>
-    </div>
-  </div>
-);
-
-export default OrderSummary;
+export default ReviewSection;
 ```
-
-**Add Cancellation Policy and Ground Rules**:
-
-Below the form, include a section that outlines:
-
-- **Cancellation Policy**: Display a notice that users can cancel for a full refund before a certain date, and partial refund after that date.
-- **Ground Rules**: Display a list of house rules for guests (e.g., “Follow the house rules” and “Treat your Host’s home like your own”).
-
-```typescript
-const CancellationPolicy = () => (
-  <div className="mt-6">
-    <h2 className="text-xl font-semibold">Cancellation policy</h2>
-    <p className="mt-2 text-gray-600">
-      Free cancellation before Aug 23. Cancel before check-in on Aug 24 for a partial refund.
-    </p>
-
-    <h2 className="text-xl font-semibold mt-6">Ground Rules</h2>
-    <ul className="mt-2 text-gray-600 list-disc list-inside">
-      <li>Follow the house rules</li>
-      <li>Treat your Host’s home like your own</li>
-    </ul>
-  </div>
-);
-
-export default CancellationPolicy;
-```
-
-**Modify Layout to Include All Sections**:
-
-- In `pages/booking/index.tsx`, make sure that the page includes the booking form, order summary, cancellation policy, and ground rules.
 
 **Repo**:
 
-- **GitHub repository**: **alx-listing-app-03**
-- **File**: [pages/booking/index.tsx](./pages/booking/index.tsx), [components/booking/BookingForm.tsx](./components/booking/BookingForm.tsx), [components/booking/OrderSummary.tsx](./components/booking/OrderSummary.tsx), [components/booking/CancellationPolicy.tsx](./components/booking/CancellationPolicy.tsx)
+- **GitHub repository**: **alx-listing-app-04**
+- **File**: [components/property/ReviewSection.tsx](./components/property/ReviewSection.tsx)
