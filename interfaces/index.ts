@@ -40,3 +40,16 @@ export interface PillProps {
     onClick?: () => void;
     className?: string;
 }
+
+export interface ReviewProps {
+  id: string;
+  userName: string;
+  userAvatar?: string;
+  rating: number;
+  comment: string;
+  date: string;
+}
+
+export interface ReviewSectionProps {
+  propertyId: string;
+}
